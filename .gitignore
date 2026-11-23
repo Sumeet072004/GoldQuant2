@@ -1,0 +1,48 @@
+﻿# Secrets and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Python environments
+.venv/
+venv/
+env/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Market data and databases
+data/
+*.db
+*.sqlite
+*.sqlite3
+*.parquet
+*.feather
+
+# Logs and runtime files
+logs/
+*.log
+*.pid
+
+# Backups
+backups/
+
+# Dashboard dependencies and build output
+dashboard/node_modules/
+dashboard/dist/
+dashboard/build/
+
+# IDE and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

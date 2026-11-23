@@ -1,0 +1,3 @@
+﻿# GoldQuant2 Phase 1 baseline
+# No application dependencies approved or installed yet.
+# Python version: 3.12.3
