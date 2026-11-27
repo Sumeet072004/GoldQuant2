@@ -1,0 +1,22 @@
+# GoldQuant v2.0 — Phase 3B Hash Manifest
+# Phase Identifier: Phase 3B
+# Manifest Creation Date: 2026-11-27
+# Hash Algorithm: SHA-256
+#
+# Statement of Authenticity:
+# The following cryptographic checksums were calculated directly from the actual
+# file bytes on disk as of 2026-11-27. This manifest covers exactly the 12 listed
+# Phase 3B source and test files.
+
+11b270bfbc4d3e0ab3bbb8465229444436468f15f64d6b4f16c8b84a4b1f49ef  src/goldquant/data/raw_manifest.py
+b4d1d4418fc658fd2a45b9dd2019f753d9faf1c6636c98d6bc879cd08fd4debf  src/goldquant/data/dst_compiler.py
+22d30646a2fef0669a03dc7d72e42b0b939b219581c793bdaceeed15a896bfec  src/goldquant/data/adapters.py
+1ba1637e11331d9c3c8556525e3aff8e9122e591457e271b94aecb8a85aefcc3  src/goldquant/data/quarantine.py
+33ebbfa4170871dab0950af46d09f7cbdb9f52740f44198233a14805b2bba31d  src/goldquant/data/cleaner.py
+adba5727f8e4f901a7f3070e9df0f05bfb2845b50b0fe642614b94f1defbab42  src/goldquant/data/pipeline.py
+1fd6a29f1a91d35f817caa915e1d99a99e08bcc5acddd2671fffc103ced96521  src/goldquant/data/ingest/__init__.py
+cdf83ff60480e60d71ce895a7b4bbfcdcb795197180a5a520ca72dca1bb93d75  src/goldquant/data/ingest/exceptions.py
+e564d2af47e5350a2a5f470c0c21af213955fb5e6f3c6a9ead08be5fcd0d54d7  tests/unit/test_phase3b_session1.py
+4505f9e2f779b1647c5ce32c9a735c8f5459c8387a17e669b36bae089cac05fe  tests/unit/test_phase3b_session2.py
+2f0810f56c01f673b501907e27946ed3eaab595deb41059492bfebf54aec5bb9  tests/unit/test_phase3b_session3.py
+6f748015dc679d821e8085b202a3fc073baf98d6e0097cb105986c1d5cf0877c  tests/unit/test_phase3b_session4.py
