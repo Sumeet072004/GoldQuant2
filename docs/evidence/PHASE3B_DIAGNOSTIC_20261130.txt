@@ -1,0 +1,35 @@
+PHASE 3B DIAGNOSTIC RUN — 2026-11-30 (new evidence; the 2026-11-27 log is unchanged)
+Authority: Project Owner authorization communicated in conversation for the diagnostic in docs/PHASE3B_GATE_REMEDIATION_PLAN.md (P-15), narrowed to the two failing tests plus skip-reason reporting. The full Phase 3B suite was NOT run.
+
+ENVIRONMENT (read-only probes captured before the run)
+Run time: 2026-11-30 00:43 +05:30 (as printed by the shell)
+whoami: sumeet\sumee
+Elevated (Administrator role): False
+Python executable: C:\Users\sumee\AppData\Local\Programs\Python\Python312\python.exe
+Python version: 3.12.3
+pytest version: 8.3.3
+Shell: Windows PowerShell 5.1 (tool-hosted; sandbox status not independently verified)
+Working directory: C:\GoldQuant2
+PYTHONDONTWRITEBYTECODE=1 set to avoid writing bytecode files
+Secret file open-for-read probe (content NOT read): OK
+
+COMMAND (exact)
+python -m pytest -p no:cacheprovider -q --tb=short -rs "tests/unit/test_phase3b_session1.py::test_admit_actual_production_staged_evidence" "tests/unit/test_phase3b_session4.py::test_end_to_end_pipeline_with_production_evidence" "tests/unit/test_phase3b_session1.py::test_symlink_raw_file_rejected"
+
+OUTPUT (warning text abbreviated only in that the PowerShell NativeCommandError wrapper lines are omitted)
+PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset. (pytest-asyncio plugin warning)
+..s                                                                      [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] tests\unit\test_phase3b_session1.py:340: Symlinks not supported on this host without elevated privileges
+2 passed, 1 skipped in 0.46s
+EXIT CODE: 0
+
+RESULT SUMMARY
+- test_admit_actual_production_staged_evidence: PASSED in this context.
+- test_end_to_end_pipeline_with_production_evidence: PASSED in this context.
+- test_symlink_raw_file_rejected: SKIPPED, reason "Symlinks not supported on this host without elevated privileges" (tests\unit\test_phase3b_session1.py:340).
+
+WHAT THIS DOES NOT ESTABLISH
+- This is a 3-test diagnostic, not the Phase 3B gate. The full 69-test suite was not re-run, so the gate is NOT shown to pass.
+- The 2026-11-27 PermissionError root cause is not proven. The result is consistent with a difference in the original runner's process context, but the original context was not recorded.
+- That the 2026-11-27 skip was test_symlink_raw_file_rejected remains an inference from run order. This run confirms only that this test skips with this reason in this context.

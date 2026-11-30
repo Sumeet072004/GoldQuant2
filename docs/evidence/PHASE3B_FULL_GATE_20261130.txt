@@ -1,0 +1,150 @@
+PHASE 3B FULL GATE RUN (Command B) - evidence record
+Authority: Project Owner authorization communicated in conversation: "I authorize one full run of the Phase 3B test suite (69 tests) in my normal user context, with no edits to frozen files, and nothing more."
+Plan reference: docs/PHASE3B_GATE_REMEDIATION_PLAN.md section 5B, Command B. Earlier logs (2026-11-27 full run, 2026-11-30 3-test diagnostic) are unchanged.
+
+ENVIRONMENT (read-only probes captured before the run)
+Capture start (local shell time): 2026-11-30 01:45:34 +05:30
+Capture start (UTC): 2026-11-29 20:15:34
+whoami: sumeet\sumee
+Elevated (Administrator role): False
+Shell: Windows PowerShell 5.1.26100.10068 (tool-hosted; sandbox status undetermined)
+Get-Command python: C:\Users\sumee\AppData\Local\Programs\Python\Python312\python.exe
+python --version: Python 3.12.3
+pytest version: pytest 8.3.3
+Working directory: C:\GoldQuant2
+PYTHONDONTWRITEBYTECODE=1 set for the run
+Secret directory exists: True
+  raw_manifest.key: size 64 bytes, last write 11/26/2026 17:48:29, open-for-read probe (content NOT read): OK
+  trusted_keys.json: size 86 bytes, last write 11/26/2026 17:48:29, open-for-read probe (content NOT read): OK
+Before: pyc files under src and tests: 42; newest last-write: 11/26/2026 23:50:00
+Git status --short before the run (read-only):
+ M docs/ARCHITECTURE.md
+ M docs/PROJECT_STATE.md
+?? docs/ADR_001_PHASE4_OPEN_POSITION_LIQUIDATION_POLICY.md
+?? docs/ADR_001_RECONCILIATION_RECORD.md
+?? docs/D02_ATOMIC_COMMIT_REVIEW.md
+?? docs/D02_CORRECTION_PROPOSAL.md
+?? docs/D02_FINAL_GAP_CHECK.md
+?? docs/D02_PROPOSAL_VALIDATION.md
+?? docs/F04_GAP_CHECK_REPORT.md
+?? docs/F04_OWNER_DECISION_PACKAGE.md
+?? docs/F04_WINDOWS_TOCTOU_REMEDIATION_PROPOSAL.md
+?? docs/PHASE3A_COMPLETION_RECORD_SUPPLEMENT.md
+?? docs/PHASE3B_COMPLETION_RECORD_SUPPLEMENT.md
+?? docs/PHASE3B_DESIGN_AND_OWNER_DECISION_PACKAGE.md
+?? docs/PHASE3B_GATE_REMEDIATION_PLAN.md
+?? docs/PHASE3_DATA_ENGINE_DESIGN_REVISION19.md
+?? docs/PHASE3_DATA_ENGINE_DESIGN_REVISION20.md
+?? docs/PHASE3_DATA_ENGINE_DESIGN_REVISION21.md
+?? docs/PHASE3_DATA_ENGINE_DESIGN_REVISION22.md
+?? docs/PHASE4_ACCOUNTING_AND_RISK_DESIGN.md
+?? docs/PHASE4_ACCOUNTING_AND_RISK_DESIGN_D14_ADDENDUM.md
+?? docs/PHASE4_ACCOUNTING_MATHEMATICAL_SPECIFICATION.md
+?? docs/PHASE4_COMPREHENSIVE_READINESS_AUDIT.md
+?? docs/PHASE4_DECISION_REGISTER.md
+?? docs/PHASE4_ENGINEERING_PACKAGE_INDEPENDENT_REVIEW.md
+?? docs/PHASE4_EVIDENCE_ACQUISITION_CHECKLIST.md
+?? docs/PHASE4_EVIDENCE_AND_DECISION_CLOSURE_REGISTER.md
+?? docs/PHASE4_FINAL_ENGINEERING_ACCEPTANCE_GATE.md
+?? docs/PHASE4_FINAL_REVIEW_DISPOSITION.md
+?? docs/PHASE4_FORMAL_DOMAIN_AND_INTERFACE_CONTRACTS.md
+?? docs/PHASE4_GOVERNANCE_BATCH_PROPOSED.md
+?? docs/PHASE4_IMPLEMENTATION_SESSION_RUNBOOK.md
+?? docs/PHASE4_OWNER_DECISION_PACKET.md
+?? docs/PHASE4_OWNER_DECISION_RECORD.md
+?? docs/PHASE4_OWNER_DECISION_RECORD_D5_ADDENDUM.md
+?? docs/PHASE4_P11_P13_OWNER_REVIEW.md
+?? docs/PHASE4_READINESS_TRACKER_AND_CRITICAL_PATH.md
+?? docs/PHASE4_REQUIREMENTS_TRACEABILITY_MATRIX.md
+?? docs/PHASE4_RISK_AND_LIQUIDATION_STATE_MACHINE.md
+?? docs/PHASE4_TEST_CATALOG_AND_GOLDEN_VECTORS.md
+?? docs/REV21_AUDIT_EVIDENCE.md
+?? docs/REV21_AUDIT_HANDOFF.md
+?? docs/REVISION22_CHANGELOG_AND_VALIDATION.md
+?? docs/REVISION22_INDEPENDENT_AUDIT_EXTRACT.md
+?? docs/REVISION23_CHANGELOG_AND_VALIDATION.md
+?? docs/REVISION23_DESIGN_REVIEW_HANDOFF.md
+?? docs/REVISION23_HISTORICAL_COUNT_CHECK.md
+?? docs/REVISION23_INDEPENDENT_AUDIT.md
+?? docs/REVISION23_OWNER_DECISION_PACKAGE.md
+?? docs/REVISION23_TECHNICAL_SECURITY_REVIEW.md
+?? docs/evidence/PHASE3B_DIAGNOSTIC_20261130.txt
+?? docs/revision22_audit/
+?? revision20_parts/
+?? revision20_parts_50/
+
+COMMAND (exact)
+python -m pytest -p no:cacheprovider -q --tb=short -rs tests/unit/test_phase3b_session1.py tests/unit/test_phase3b_session2.py tests/unit/test_phase3b_session3.py tests/unit/test_phase3b_session4.py
+
+OUTPUT (full console output, stdout and stderr combined)
+Run started (local): 2026-11-30 01:45:35 +05:30; finished: 2026-11-30 01:45:37 +05:30
+----- BEGIN OUTPUT -----
+C:\Users\sumee\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:208: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+...............s.....................................................    [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] tests\unit\test_phase3b_session1.py:340: Symlinks not supported on this host without elevated privileges
+68 passed, 1 skipped in 1.78s
+----- END OUTPUT -----
+EXIT CODE: 0
+
+AFTER THE RUN (read-only checks)
+After: pyc files under src and tests: 42; newest last-write: 11/26/2026 23:50:00
+Git status --short after the run (read-only):
+ M docs/ARCHITECTURE.md
+ M docs/PROJECT_STATE.md
+?? docs/ADR_001_PHASE4_OPEN_POSITION_LIQUIDATION_POLICY.md
+?? docs/ADR_001_RECONCILIATION_RECORD.md
+?? docs/D02_ATOMIC_COMMIT_REVIEW.md
+?? docs/D02_CORRECTION_PROPOSAL.md
+?? docs/D02_FINAL_GAP_CHECK.md
+?? docs/D02_PROPOSAL_VALIDATION.md
+?? docs/F04_GAP_CHECK_REPORT.md
+?? docs/F04_OWNER_DECISION_PACKAGE.md
+?? docs/F04_WINDOWS_TOCTOU_REMEDIATION_PROPOSAL.md
+?? docs/PHASE3A_COMPLETION_RECORD_SUPPLEMENT.md
+?? docs/PHASE3B_COMPLETION_RECORD_SUPPLEMENT.md
+?? docs/PHASE3B_DESIGN_AND_OWNER_DECISION_PACKAGE.md
+?? docs/PHASE3B_GATE_REMEDIATION_PLAN.md
+?? docs/PHASE3_DATA_ENGINE_DESIGN_REVISION19.md
+?? docs/PHASE3_DATA_ENGINE_DESIGN_REVISION20.md
+?? docs/PHASE3_DATA_ENGINE_DESIGN_REVISION21.md
+?? docs/PHASE3_DATA_ENGINE_DESIGN_REVISION22.md
+?? docs/PHASE4_ACCOUNTING_AND_RISK_DESIGN.md
+?? docs/PHASE4_ACCOUNTING_AND_RISK_DESIGN_D14_ADDENDUM.md
+?? docs/PHASE4_ACCOUNTING_MATHEMATICAL_SPECIFICATION.md
+?? docs/PHASE4_COMPREHENSIVE_READINESS_AUDIT.md
+?? docs/PHASE4_DECISION_REGISTER.md
+?? docs/PHASE4_ENGINEERING_PACKAGE_INDEPENDENT_REVIEW.md
+?? docs/PHASE4_EVIDENCE_ACQUISITION_CHECKLIST.md
+?? docs/PHASE4_EVIDENCE_AND_DECISION_CLOSURE_REGISTER.md
+?? docs/PHASE4_FINAL_ENGINEERING_ACCEPTANCE_GATE.md
+?? docs/PHASE4_FINAL_REVIEW_DISPOSITION.md
+?? docs/PHASE4_FORMAL_DOMAIN_AND_INTERFACE_CONTRACTS.md
+?? docs/PHASE4_GOVERNANCE_BATCH_PROPOSED.md
+?? docs/PHASE4_IMPLEMENTATION_SESSION_RUNBOOK.md
+?? docs/PHASE4_OWNER_DECISION_PACKET.md
+?? docs/PHASE4_OWNER_DECISION_RECORD.md
+?? docs/PHASE4_OWNER_DECISION_RECORD_D5_ADDENDUM.md
+?? docs/PHASE4_P11_P13_OWNER_REVIEW.md
+?? docs/PHASE4_READINESS_TRACKER_AND_CRITICAL_PATH.md
+?? docs/PHASE4_REQUIREMENTS_TRACEABILITY_MATRIX.md
+?? docs/PHASE4_RISK_AND_LIQUIDATION_STATE_MACHINE.md
+?? docs/PHASE4_TEST_CATALOG_AND_GOLDEN_VECTORS.md
+?? docs/REV21_AUDIT_EVIDENCE.md
+?? docs/REV21_AUDIT_HANDOFF.md
+?? docs/REVISION22_CHANGELOG_AND_VALIDATION.md
+?? docs/REVISION22_INDEPENDENT_AUDIT_EXTRACT.md
+?? docs/REVISION23_CHANGELOG_AND_VALIDATION.md
+?? docs/REVISION23_DESIGN_REVIEW_HANDOFF.md
+?? docs/REVISION23_HISTORICAL_COUNT_CHECK.md
+?? docs/REVISION23_INDEPENDENT_AUDIT.md
+?? docs/REVISION23_OWNER_DECISION_PACKAGE.md
+?? docs/REVISION23_TECHNICAL_SECURITY_REVIEW.md
+?? docs/evidence/PHASE3B_DIAGNOSTIC_20261130.txt
+?? docs/revision22_audit/
+?? revision20_parts/
+?? revision20_parts_50/
+.pytest_cache present: True
